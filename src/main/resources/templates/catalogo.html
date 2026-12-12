@@ -1,0 +1,24 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Catálogo</title>
+    <main class="catalogo-main">
+        <h1>Catálogo</h1>
+        <hr class="catalogo-divider">
+        <p class="catalogo-aviso" th:if="${param.servicioRegistrado}">¡Registro de servicio exitoso!</p>
+        <p class="catalogo-aviso" th:if="${param.servicioEditado}">¡Servicio actualizado!</p>
+
+        <a class="catalogo-crear"
+           th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}"
+           th:href="@{/registrar-servicio}">Crear servicio</a>
+
+        <p class="catalogo-vacio" th:if="${#lists.isEmpty(servicios)}">Aún no hay servicios disponibles.</p>
+
+        <section class="catalogo-categoria" th:each="grupo : ${serviciosPorCategoria}">
+            <h2 th:switch="${grupo.key.name()}">
+                <span th:case="'TERAPIA'">Terapia corporal</span>
+                <span th:case="'TRATAMIENTOS'">Tratamientos faciales</span>
+                <span th:case="'HIDROTERAPIA'">Hidroterapias</span>
+            </h2>
+            <div th:replace="~{fragments :: grid-consulta-servicio(${grupo.value})}"></div>
+        </section>
+    </main>
+</th:block>

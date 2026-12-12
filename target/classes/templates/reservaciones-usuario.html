@@ -1,0 +1,64 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Mis Reservaciones</title>
+    <main class="reservas-usuario">
+        <h1>Mis Reservaciones</h1>
+        <hr>
+        <p th:if="${error}" style="color: #C01212; font-weight: 600;" th:text="${error}"></p>
+        <!-- Barra de Búsqueda y Filtros -->
+        <section class="filtro-reservas">
+            <label for="select-filtro">Buscar por:</label>
+
+            <select id="select-filtro" class="select-buscar">
+                <option value="">Selecciona una opción</option>
+                <option value="fecha">Fecha</option>
+                <option value="servicio">Servicio</option>
+                <option value="estado">Estado</option>
+            </select>
+
+            <input type="text" class="input-buscar" placeholder="Primero selecciona una opción">
+        </section>
+
+        <!-- Card de Reservación Activa -->
+        <section class="contenedor-reservaciones">
+            <article class="card-reservacion" th:each="r : ${reservas}">
+                <div class="card-reservacion-img">
+                    <img th:src="${r.servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + r.servicio.urlImagen}" th:alt="${r.servicio.nombre}" onerror="this.onerror=null; this.src='/imgs/entrada-spa.jpg'">
+                </div>
+
+                <div class="card-reservacion-info">
+                    <h3 th:text="${r.servicio.nombre}">Masaje Facial</h3>
+
+                    <div class="info-fila">
+                        <span class="label">Fecha y hora:</span>
+                        <span class="valor" th:text="${#temporals.format(r.fechaHora, 'dd MMM - h:mm a')}">30 Sep - 9:30 a.m.</span>
+                    </div>
+
+                    <div class="info-fila">
+                        <span class="label">Costo:</span>
+                        <span class="valor" th:text="'$' + ${r.servicio.costo}">$800.00</span>
+                    </div>
+
+                    <div class="info-fila">
+                        <span class="label">Estado:</span>
+                        <span class="valor" th:text="${r.estado}">Pendiente</span>
+                    </div>
+
+                    <p class="nota-cancelacion">Favor de cancelar cita con un día de anticipación por lo menos.</p>
+                </div>
+
+                <div class="card-reservacion-acciones">
+                    <form th:if="${r.estado.name() != 'CANCELADA'}" th:action="@{/reservaciones-usuario/{id}/cancelar(id=${r.id})}" th:method="post" style="display:inline;">
+                        <button type="submit" class="btn-cancelar-reserva">Cancelar</button>
+                    </form>
+                    <form th:if="${r.estado.name() == 'PENDIENTE'}" th:action="@{/reservaciones-usuario/{id}/confirmar(id=${r.id})}" th:method="post" style="display:inline;">
+                        <button type="submit" class="btn-confirmar-reserva">Confirmar</button>
+                    </form>
+                </div>
+            </article>
+            <p th:if="${#lists.isEmpty(reservas)}">No existen reservaciones a futuro.</p>
+        </section>
+
+        <h2>Reservaciones pasadas</h2>
+        <hr>
+    </main>
+</th:block>

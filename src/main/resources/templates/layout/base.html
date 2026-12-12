@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:replace="${title}">NowToday</title>
+        <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    </head>
+    <body>
+
+        <header class="header">
+
+            <div class="header-content">
+
+                <div class="logo">
+                    <!-- <a href=".../static/imgs/entrada-spa.png">Now<span>Today</span></a> -->
+                    <a th:href="@{/}">
+                        Now<span>Today</span>
+                    </a>
+                </div>
+
+                <nav class="nav">
+                    <input type="checkbox" id="menu-toggle">
+                    <label for="menu-toggle" class="menu-button" aria-label="Abrir menú">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </label>
+                    <ul>
+
+                        <!-- Se muestran siempre -->
+                        <li><a th:href="@{/inicio}">Inicio</a></li>
+                        <li><a th:href="@{/catalogo}">Catálogo</a></li>
+
+                        <th:block th:if="${session.usuario_id == null}">
+                            <li><a th:href="@{/login}">Iniciar Sesión</a></li>
+                            <li><a th:href="@{/registro}">Registro</a></li>
+                        </th:block>
+
+                        <th:block th:if="${session.usuario_id != null and session.usuario_rol.name() == 'CLIENTE'}">
+                            <li><a th:href="@{/reservar-usuario}">Agenda</a></li>
+                            <li><a th:href="@{/reservaciones-usuario}">Reservas</a></li>
+                            <li><a th:href="@{/perfil}">Perfil</a></li>
+                        </th:block>
+
+                        <th:block th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}">
+                            <li><a th:href="@{/reservaciones-agendadas}">Agenda</a></li>
+                            <li><a th:href="@{/registrar-servicio}">Agregar Servicio</a></li>
+                            <li><a th:href="@{/metricas}">Métricas</a></li>
+                        </th:block>
+
+                        <th:block th:if="${session.usuario_id != null}">
+                            <li><a th:href="@{/logout}">Cerrar Sesión</a></li>
+                        </th:block>
+
+
+                    </ul>
+                </nav>
+
+            </div>
+
+        </header>
+
+        <!-- Aquí se inyecta el contenido específico (<main>) de cada página -->
+        <main class="container" th:replace="${content}">
+            Contenido por defecto
+        </main>
+
+        <footer>
+            <div class="logo-pie">
+                <a th:href="@{/}">Now<span>Today</span></a>
+            </div>
+
+            <div class="redes">
+                <h4>Redes Sociales</h4>
+                <ul>
+                    <li><a href="#">Red Social 1</a></li>
+                    <li><a href="#">Red Social 2</a></li>
+                    <li><a href="#">Red Social 3</a></li>
+                    <li><a href="#">Red Social 4</a></li>
+                </ul>
+            </div>
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,80 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Agenda</title>
+    <main class="agenda-main">
+        <h1>Agenda</h1>
+        <hr>
+
+        <form class="agenda-filtros" th:action="@{/reservaciones-agendadas}" method="get">
+            <div>
+                <label for="categoria-agenda">Categoría</label>
+                <select id="categoria-agenda" name="categoria">
+                    <option value="">Todas</option>
+                    <option th:each="c : ${categorias}" th:value="${c}"
+                            th:text="${c}" th:selected="${c == categoriaSeleccionada}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="servicio-agenda">Servicio</label>
+                <select id="servicio-agenda" name="servicioId">
+                    <option value="">Todos</option>
+                    <option th:each="s : ${servicios}" th:value="${s.id}"
+                            th:text="${s.nombre}" th:selected="${s.id == servicioIdSeleccionado}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="fecha-agenda">Fecha</label>
+                <input type="date" id="fecha-agenda" name="fecha" th:value="${fechaSeleccionada}">
+            </div>
+            <div>
+                <label for="vista-agenda">Vista</label>
+                <select id="vista-agenda" name="vista">
+                    <option value="dia" th:selected="${vistaSeleccionada == 'dia'}">Día</option>
+                    <option value="semana" th:selected="${vistaSeleccionada == 'semana'}">Semana</option>
+                </select>
+            </div>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <a class="agenda-reservar" th:href="@{/reservar-admin(idServicio=${servicioIdSeleccionado})}">Nueva reservación</a>
+
+        <div class="agenda-tabla-contenedor">
+            <table class="agenda-tabla">
+                <caption>Reservaciones</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Servicio</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Horario</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(reservas)}">
+                        <td colspan="7">No hay reservaciones para los filtros seleccionados.</td>
+                    </tr>
+                    <tr th:each="r : ${reservas}">
+                        <td th:text="${r.servicio.nombre}"></td>
+                        <td th:text="${#temporals.format(r.fechaHora, 'dd/MM/yyyy')}"></td>
+                        <td class="agenda-hora">
+                            <span th:text="${#temporals.format(r.fechaHora, 'HH:mm')}"></span>
+                            a
+                            <span th:text="${#temporals.format(r.fechaHora.plusMinutes(r.servicio.duracionMinutos), 'HH:mm')}"></span>
+                        </td>
+                        <td th:text="${r.usuario.nombre}"></td>
+                        <td th:text="${r.usuario.telefono != null ? r.usuario.telefono : 'Sin teléfono'}"></td>
+                        <td th:switch="${r.estado.name()}">
+                            <span th:case="'PENDIENTE'">En espera</span>
+                            <span th:case="'CONFIRMADA'">Confirmada</span>
+                            <span th:case="'CANCELADA'">Cancelada</span>
+                            <span th:case="'COMPLETADA'">Completada</span>
+                        </td>
+                        <td><a th:href="@{/reservar-admin(idServicio=${r.servicio.id}, fecha=${r.fechaHora.toLocalDate()})}">Ver horarios</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</th:block>

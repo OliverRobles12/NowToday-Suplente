@@ -1,0 +1,127 @@
+/* Formulario compartido por agregar y editar servicio. */
+.pagina-servicio {
+    max-width: 740px;
+    padding: 0 20px 50px;
+    color: #333333;
+    font-size: 14px;
+}
+
+.form-servicio {
+    margin-top: 25px;
+}
+
+.servicio-seccion {
+    margin-bottom: 30px;
+}
+
+.servicio-seccion h2 {
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.form-servicio .fila {
+    margin-bottom: 16px;
+}
+
+.form-servicio .fila > label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-servicio input[type="text"],
+.form-servicio input[type="number"],
+.form-servicio input[type="time"],
+.form-servicio select,
+.form-servicio textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+}
+
+.form-servicio textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.servicio-vista-previa img {
+    display: block;
+    width: 150px;
+    height: 100px;
+    margin-bottom: 12px;
+    object-fit: cover;
+}
+
+.servicio-imagen input {
+    max-width: 100%;
+}
+
+.servicio-imagen small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #777777;
+}
+
+.servicio-dias {
+    padding: 0;
+    margin-bottom: 20px;
+    border: 0;
+}
+
+.servicio-dias legend {
+    margin-bottom: 8px;
+}
+
+.form-servicio .dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dia input{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dia span{
+    display: inline-block;
+    min-width: 46px;
+    padding: 8px 12px;
+    background: #eeeeee;
+    color: #333333;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dia input:checked + span{
+    background: #4f7ecf;
+    color: #ffffff;
+}
+
+.dia input:focus-visible + span{
+    outline: 2px solid #222222;
+}
+
+.form-servicio .servicio-acciones {
+    display: flex;
+    gap: 15px;
+}
+
+.form-servicio .servicio-acciones button,
+.form-servicio .servicio-acciones a {
+    padding: 8px 18px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    background: #f3f3f3;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
